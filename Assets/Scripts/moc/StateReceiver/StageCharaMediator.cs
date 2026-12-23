@@ -1,6 +1,7 @@
 using SceneState;
 using System;
 using UnityEngine;
+using UnityEngine.Assertions;
 
 //ステージ上のキャラクターを制御するクラス
 //キャラクター：シーンの状態を受けて自身の状態を制御するオブジェクト
@@ -10,6 +11,14 @@ public class StageCharaMediator : MonoBehaviour, IStageStateReceiver
     public event Action OnPlayerDied;       //プレイヤー死亡通知
     [SerializeField] Player _player = null; //プレイヤー(コロリ)
     [SerializeField] Goal _goal = null;     //ゴール(姫)
+
+    private void Awake()
+    {
+        OnPlayerReachedGoal = null;
+        OnPlayerDied = null;
+        Assert.IsNotNull(_player);
+        Assert.IsNotNull(_goal);
+    }
 
     private void Start()
     {

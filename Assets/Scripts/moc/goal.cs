@@ -57,11 +57,11 @@ public class Goal : MonoBehaviour, IStageStateReceiver
                 }
                     break;
             case StageState.Menu:
-                SetResume(false);
+                SetResume(false);   //メニュー画面表示中は一時停止
                 break;
 
             case StageState.Tutorial:
-                SetResume(false);
+                SetResume(false);   //チュートリアル中は一時停止
                 break;
             
             case StageState.GameOver:
