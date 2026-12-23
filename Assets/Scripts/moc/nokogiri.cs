@@ -77,7 +77,7 @@ public class nokogiri : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        player player = collision.gameObject.GetComponent<player>();
+        Player player = collision.gameObject.GetComponent<Player>();
         if(player)
             Destroy(player.gameObject);
     }
